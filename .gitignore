@@ -8,3 +8,5 @@ client/.vite/
 coverage/
 *.tsbuildinfo
 designs/
+
+GOLD_STANDARD_FEATURE.md
