@@ -15,6 +15,7 @@ export const env = {
   get AUTH_JWT_SECRET() { return getVar("AUTH_JWT_SECRET"); },
   get AUTH_JWT_ISSUER() { return getVar("AUTH_JWT_ISSUER", "erratum"); },
   get AUTH_JWT_AUDIENCE() { return getVar("AUTH_JWT_AUDIENCE", "erratum-client"); },
+  get AUTH_TOKEN_TTL_SECONDS() { return getVar("AUTH_TOKEN_TTL_SECONDS", "1d"); },
   get AI_PROVIDER() { return getVar("AI_PROVIDER"); },
   get AI_REQUEST_TIMEOUT_MS() { return Number(getVar("AI_REQUEST_TIMEOUT_MS", 30000)); },
   get AUTH_COOKIE_NAME() { return getVar("AUTH_COOKIE_NAME", "erratum_access"); },

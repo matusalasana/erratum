@@ -60430,10 +60430,10 @@ var require_jsonwebtoken = __commonJS({
   }
 });
 
-// .wrangler/tmp/bundle-AyKXGo/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-tXE1HJ/middleware-loader.entry.ts
 init_modules_watch_stub();
 
-// .wrangler/tmp/bundle-AyKXGo/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-tXE1HJ/middleware-insertion-facade.js
 init_modules_watch_stub();
 
 // src/server.ts
@@ -81559,6 +81559,9 @@ var env = {
   get AUTH_JWT_AUDIENCE() {
     return getVar("AUTH_JWT_AUDIENCE", "erratum-client");
   },
+  get AUTH_TOKEN_TTL_SECONDS() {
+    return getVar("AUTH_TOKEN_TTL_SECONDS", "1d");
+  },
   get AI_PROVIDER() {
     return getVar("AI_PROVIDER");
   },
@@ -96803,7 +96806,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env2, _ctx, middlewareCtx
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-AyKXGo/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-tXE1HJ/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -96836,7 +96839,7 @@ function __facade_invoke__(request, env2, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-AyKXGo/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-tXE1HJ/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
