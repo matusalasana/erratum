@@ -23,7 +23,7 @@ function signAccessToken(userId: string): string {
     subject: userId,
     issuer: env.AUTH_JWT_ISSUER,
     audience: env.AUTH_JWT_AUDIENCE,
-    expiresIn: env.AUTH_TOKEN_TTL_SECONDS,
+    expiresIn: Number(env.AUTH_TOKEN_TTL_SECONDS),
     algorithm: "HS256",
   });
 }

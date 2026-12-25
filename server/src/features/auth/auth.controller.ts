@@ -9,7 +9,7 @@ const cookieOptions = {
   secure: isProduction,
   sameSite: "lax" as const,
   path: "/",
-  maxAge: env.AUTH_TOKEN_TTL_SECONDS * 1000,
+  maxAge: Number(env.AUTH_TOKEN_TTL_SECONDS) * 1000,
 };
 
 function setAuthCookie(response: Response, token: string): void {

@@ -60430,10 +60430,10 @@ var require_jsonwebtoken = __commonJS({
   }
 });
 
-// .wrangler/tmp/bundle-tXE1HJ/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-ieXmkk/middleware-loader.entry.ts
 init_modules_watch_stub();
 
-// .wrangler/tmp/bundle-tXE1HJ/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-ieXmkk/middleware-insertion-facade.js
 init_modules_watch_stub();
 
 // src/server.ts
@@ -81560,7 +81560,7 @@ var env = {
     return getVar("AUTH_JWT_AUDIENCE", "erratum-client");
   },
   get AUTH_TOKEN_TTL_SECONDS() {
-    return getVar("AUTH_TOKEN_TTL_SECONDS", "1d");
+    return getVar("AUTH_TOKEN_TTL_SECONDS", "900");
   },
   get AI_PROVIDER() {
     return getVar("AI_PROVIDER");
@@ -95184,7 +95184,7 @@ function signAccessToken(userId) {
     subject: userId,
     issuer: env.AUTH_JWT_ISSUER,
     audience: env.AUTH_JWT_AUDIENCE,
-    expiresIn: env.AUTH_TOKEN_TTL_SECONDS,
+    expiresIn: Number(env.AUTH_TOKEN_TTL_SECONDS),
     algorithm: "HS256"
   });
 }
@@ -95273,7 +95273,7 @@ var cookieOptions = {
   secure: isProduction,
   sameSite: "lax",
   path: "/",
-  maxAge: env.AUTH_TOKEN_TTL_SECONDS * 1e3
+  maxAge: Number(env.AUTH_TOKEN_TTL_SECONDS) * 1e3
 };
 function setAuthCookie(response, token) {
   response.cookie(env.AUTH_COOKIE_NAME, token, cookieOptions);
@@ -96806,7 +96806,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env2, _ctx, middlewareCtx
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-tXE1HJ/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-ieXmkk/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -96839,7 +96839,7 @@ function __facade_invoke__(request, env2, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-tXE1HJ/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-ieXmkk/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
