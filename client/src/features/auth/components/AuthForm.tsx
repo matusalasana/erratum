@@ -56,7 +56,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
     login.mutate({ email: values.email, password: values.password }, {
       onSuccess: (user) => {
-        const destination = returnTo && returnTo !== "/login" ? returnTo : user.organizations?.length ? "/" : "/onboarding";
+        const destination = returnTo && returnTo !== "/login" ? returnTo : user.organizations?.length ? "/overview" : "/onboarding";
         navigate(destination, { replace: true });
       },
     });

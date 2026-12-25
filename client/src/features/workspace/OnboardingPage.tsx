@@ -24,7 +24,7 @@ export function OnboardingPage() {
     onSuccess: async (organization) => {
       setSelectedOrganizationId(organization.id);
       await queryClient.invalidateQueries({ queryKey: authKeys.all });
-      navigate("/", { replace: true });
+      navigate("/overview", { replace: true });
     },
   });
   const form = useForm<z.infer<typeof schema>>({
@@ -38,7 +38,7 @@ export function OnboardingPage() {
     .replace(/(^-|-$)/g, "") || "your-workspace";
 
   useEffect(() => {
-    if ((user?.organizations?.length ?? 0) > 0) navigate("/", { replace: true });
+    if ((user?.organizations?.length ?? 0) > 0) navigate("/overview", { replace: true });
   }, [navigate, user?.organizations?.length]);
 
   async function copyWorkspaceUrl() {

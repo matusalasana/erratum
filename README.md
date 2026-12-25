@@ -1,31 +1,46 @@
 # Erratum
 
-Erratum is a developer-focused error monitoring application for capturing application events, grouping them into incidents, and inspecting logs across projects. The interface follows the supplied Stitch designs: a compact dark console with severity-led incident lists, project views, and detailed event context.
+**Incident intelligence for engineering teams.** Erratum captures application events, groups related errors into incidents, and brings searchable logs and project context into one focused workspace.
 
-## Features
+## Contents
 
-- Email and password registration, sign-in, account updates, and cookie-based sessions.
-- Organization onboarding, organization membership and roles, member management, and notification preferences.
-- Project management and project-scoped API keys. Keys are stored as hashes and shown only when created.
-- Authenticated event ingestion, fingerprint-based incident grouping, incident status/assignee updates, searchable logs, and dashboard summaries.
-- PostgreSQL persistence, Drizzle migrations, sample data seeding, and organization-configured telemetry retention.
-- Responsive React interface for dashboards, incidents, logs, projects, members, notifications, and settings.
+- [What you can do](#what-you-can-do)
+- [Technology](#technology)
+- [Get started](#get-started)
+- [Development commands](#development-commands)
+- [Configuration](#configuration)
+- [API reference](#api-reference)
+- [Send an event](#send-an-event)
+- [Security and integrations](#security-and-integrations)
 
-## Stack
+## What you can do
 
-- **Client:** React, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod, Tailwind CSS.
-- **API:** Node.js, TypeScript, Express, Zod, JWT session cookies, bcrypt.
-- **Database:** PostgreSQL, Drizzle ORM and Drizzle Kit.
-- **Tests:** Vitest.
+- Register and sign in with email and password; manage accounts with HttpOnly cookie-based sessions.
+- Create organizations, manage members and roles, and configure notification preferences.
+- Organize projects and create project-scoped API keys. Keys are hashed and shown only once.
+- Ingest events, group incidents by fingerprint, update incident status and assignee, and search logs.
+- Explore dashboard summaries, projects, incidents, logs, notifications, and workspace settings in a responsive dark interface.
+- Persist application data in PostgreSQL, manage schema with Drizzle migrations, and optionally seed a local demo workspace.
 
-## Requirements
+## Technology
+
+| Area | Tools |
+| --- | --- |
+| Web client | React, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod, Tailwind CSS |
+| API | Node.js, TypeScript, Express, Zod, JWT session cookies, bcrypt |
+| Database | PostgreSQL, Drizzle ORM, Drizzle Kit |
+| Tests | Vitest |
+
+## Get started
+
+### Requirements
 
 - Node.js 22 or newer and npm.
 - PostgreSQL 15 or newer, available locally or through a PostgreSQL-compatible service.
 
-## Local development
+### Run locally
 
-1. Install the workspace dependencies:
+1. Install dependencies from the repository root:
 
    ```sh
    npm install
@@ -38,27 +53,34 @@ Erratum is a developer-focused error monitoring application for capturing applic
    cp client/.env.example client/.env
    ```
 
-3. Create a PostgreSQL database named `erratum` (or update `DATABASE_URL` in `server/.env`). Set `AUTH_JWT_SECRET` to a unique random value of at least 32 characters. The example database URL is for local development only.
+3. Create a PostgreSQL database named `erratum` or update `DATABASE_URL` in `server/.env`. Set `AUTH_JWT_SECRET` to a unique random value of at least 32 characters. The example database URL is for local development only.
 
-4. Create and apply the database migration, then optionally seed a demo workspace:
+4. Generate and apply the database migration:
 
    ```sh
    npm run db:generate
    npm run db:migrate
+   ```
+
+5. Optionally seed a local demo workspace:
+
+   ```sh
    SEED_DEMO_PASSWORD='use-a-unique-local-password' npm run db:seed
    ```
 
-   The seed script creates `demo@erratum.dev` unless `SEED_DEMO_EMAIL` is set. It refuses to run unless `SEED_DEMO_PASSWORD` is set to 12–72 characters. Use demo credentials only in a local development database.
+   The seed script creates `demo@erratum.dev` unless `SEED_DEMO_EMAIL` is set. `SEED_DEMO_PASSWORD` is required and must be 12–72 characters. Use demo credentials only in a local development database.
 
-5. Start the API and frontend:
+6. Start the API and client:
 
    ```sh
    npm run dev
    ```
 
-   The Vite client is available at [http://localhost:5173](http://localhost:5173), and the API health check is at [http://localhost:3000/health](http://localhost:3000/health). The client proxies API requests to the local server.
+   The client is available at [http://localhost:5173](http://localhost:5173); the API health check is [http://localhost:3000/health](http://localhost:3000/health). The Vite client proxies API requests to the local server.
 
-## Useful commands
+## Development commands
+
+Run these from the repository root:
 
 | Command | Description |
 | --- | --- |
@@ -70,53 +92,59 @@ Erratum is a developer-focused error monitoring application for capturing applic
 | `npm run db:migrate` | Apply pending migrations to `DATABASE_URL`. |
 | `npm run db:seed` | Insert the local demo user, organization, projects, and sample incidents. |
 
-Database commands read `server/.env`. Check that `DATABASE_URL` points to the intended database before running migrations or seed data.
+Database commands read `server/.env`. Confirm `DATABASE_URL` points to the intended database before generating migrations, migrating, or seeding.
 
-## Environment
+## Configuration
 
 The server reads `server/.env`:
 
 | Variable | Purpose |
 | --- | --- |
-| `NODE_ENV` | `development`, `test`, or `production`. |
-| `PORT` | API listen port (default `3000`). |
+| `NODE_ENV` | Runtime mode: `development`, `test`, or `production`. |
+| `PORT` | API port (default `3000`). |
 | `DATABASE_URL` | PostgreSQL connection URL. Required. |
 | `CLIENT_ORIGIN` | Exact browser origin allowed by CORS (default `http://localhost:5173`). |
-| `AUTH_JWT_SECRET` | Secret used to sign access tokens. Required; at least 32 characters. |
+| `AUTH_JWT_SECRET` | Required signing secret; use a unique value of at least 32 characters. |
 | `AUTH_JWT_ISSUER` / `AUTH_JWT_AUDIENCE` | JWT issuer and audience. |
-| `AUTH_TOKEN_TTL_SECONDS` | Access-token lifetime (default `900`). |
+| `AUTH_TOKEN_TTL_SECONDS` | Access-token lifetime in seconds (default `900`). |
 | `AUTH_COOKIE_NAME` | Name of the HttpOnly session cookie. |
-| `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` | Optional demo account credentials used by the seed script. |
+| `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` | Optional demo account credentials for the seed script. |
 
 The client reads `client/.env`; `VITE_API_BASE_URL` defaults to `/api/v1`.
 
-## API overview
+## API reference
 
-All successful API responses use a `{ "data": ... }` envelope. Errors use `{ "error": { "code": ..., "message": ... } }`.
+Successful responses use a `{ "data": ... }` envelope. Errors use `{ "error": { "code": ..., "message": ... } }`.
 
-### Authentication (`/api/auth`)
+### Authentication — `/api/auth`
 
-- `POST /register`, `POST /login`, `POST /logout`
-- `GET /me`, `PATCH /account`, `PUT /password`
+| Method | Endpoint |
+| --- | --- |
+| `POST` | `/register`, `/login`, `/logout` |
+| `GET` | `/me` |
+| `PATCH` | `/account` |
+| `PUT` | `/password` |
 
-### Workspace and monitoring (`/api/v1`)
+### Workspace and monitoring — `/api/v1`
 
-These endpoints require a signed-in user and, where applicable, an organization membership. Send `X-Organization-Id` to select an organization when the user belongs to more than one.
+These endpoints require a signed-in user and, where applicable, organization membership. Send `X-Organization-Id` to select an organization when the user belongs to more than one.
 
-- `GET|POST /organizations`; `GET /workspace`; `PATCH|DELETE /organization`
-- `GET /dashboard`
-- `GET /incidents`, `GET|PATCH /incidents/:incidentId`
-- `GET /logs`
-- `GET|POST /projects`, `GET|DELETE /projects/:projectId`
-- `GET|POST /projects/:projectId/api-keys`; `DELETE /projects/:projectId/api-keys/:keyId`
-- `GET|POST /members`; `PATCH|DELETE /members/:userId`
-- `GET /notifications`, `PATCH /notifications/read`, `PATCH /notification-settings`
+| Method | Endpoint |
+| --- | --- |
+| `GET`, `POST` | `/organizations` |
+| `GET` | `/workspace`, `/dashboard`, `/incidents`, `/logs`, `/notifications` |
+| `GET`, `PATCH` | `/incidents/:incidentId` |
+| `GET`, `POST` | `/projects`, `/projects/:projectId/api-keys`, `/members` |
+| `GET`, `DELETE` | `/projects/:projectId` |
+| `DELETE` | `/projects/:projectId/api-keys/:keyId` |
+| `PATCH`, `DELETE` | `/organization`, `/members/:userId` |
+| `PATCH` | `/notifications/read`, `/notification-settings` |
 
 Inviting a member adds an existing registered user by email; invitations are not emailed.
 
-### Ingest an event
+### Send an event
 
-Create a project API key in the application, then send events to `POST /api/v1/ingest/events`. This endpoint uses the project API key rather than a browser session:
+Create a project API key in Erratum, then send events to `POST /api/v1/ingest/events`. This endpoint uses the project API key rather than a browser session:
 
 ```sh
 curl http://localhost:3000/api/v1/ingest/events \
@@ -132,14 +160,14 @@ curl http://localhost:3000/api/v1/ingest/events \
   }'
 ```
 
-Supported levels are `info`, `warn`, `error`, and `fatal`; environments are `production`, `staging`, and `development`. The project ID must match the project to which the API key is scoped.
+Supported levels are `info`, `warn`, `error`, and `fatal`; supported environments are `production`, `staging`, and `development`. The project ID must match the project to which the API key is scoped.
 
-## Security and deployment notes
+## Security and integrations
 
-- Set a unique, high-entropy `AUTH_JWT_SECRET`, use HTTPS, and configure `CLIENT_ORIGIN` to the exact deployed client origin.
-- Session cookies are HttpOnly and SameSite; authentication endpoints are rate-limited, and state-changing requests are checked against the configured client origin.
-- API keys are project-scoped and hashed in the database. Copy a key when it is created; it cannot be retrieved later.
-- Never commit `.env` files or use the development seed account in a production environment.
-- Configure PostgreSQL backups, monitoring, and resource limits for your deployment. Review retention requirements before setting organization retention periods.
+- Use a unique, high-entropy `AUTH_JWT_SECRET`, serve production traffic over HTTPS, and configure `CLIENT_ORIGIN` to the exact deployed client origin.
+- Session cookies are HttpOnly and SameSite. Authentication endpoints are rate-limited, and state-changing requests are checked against the configured client origin.
+- API keys are project-scoped and hashed in the database. Copy each key when created; it cannot be retrieved later.
+- Never commit `.env` files or use the demo seed account in production.
+- Configure PostgreSQL backups, monitoring, and resource limits. Review retention requirements before setting organization retention periods.
 
-Email delivery, SSO, Cloudinary uploads, external Sentry reporting, Redis/Upstash, Slack/webhook notification delivery, and deployment automation are not configured in this repository. Notification preferences are persisted, but delivery integrations require additional provider setup. This application uses its own JWT-cookie authentication implementation; it does not currently use Better Auth.
+This repository does not configure email delivery, SSO, Cloudinary uploads, external Sentry reporting, Redis/Upstash, Slack or webhook notification delivery, or deployment automation. Notification preferences are persisted, but delivery integrations require additional provider setup. Erratum uses its own JWT-cookie authentication implementation; it does not currently use Better Auth.

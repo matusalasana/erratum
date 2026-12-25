@@ -20,7 +20,7 @@ import { useWorkspace } from "../shared/context/workspace-context.js";
 import { formatNumber } from "../shared/lib/format.js";
 
 const primaryNavigation = [
-  { to: "/", label: "Overview", icon: Gauge, end: true },
+  { to: "/overview", label: "Overview", icon: Gauge, end: true },
   { to: "/incidents", label: "Incidents", icon: Activity },
   { to: "/logs", label: "Logs", icon: Terminal },
   { to: "/projects", label: "Projects", icon: FolderKanban },
@@ -59,7 +59,7 @@ export function AppShell() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <NavLink className="brand" to="/" aria-label="Erratum overview">
+        <NavLink className="brand" to="/overview" aria-label="Erratum overview">
           <span className="brand-mark"><Terminal size={16} /></span><span className="brand__name">ERRATUM</span><span className="version">v1.0</span>
         </NavLink>
         <div className="organization-picker">

@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, RouterProvider, useRouteError } from "react-router-dom";
 import { AppShell } from "./AppShell.js";
+import { LandingPage } from "./LandingPage.js";
 import { AuthForm } from "../features/auth/index.js";
 import { RequireAuth } from "../features/auth/index.js";
 import { RequireOrganization } from "../features/workspace/RequireOrganization.js";
@@ -22,10 +23,11 @@ import { WorkspaceProvider } from "../shared/context/workspace-context.js";
 function RouteErrorPage() {
   const error = useRouteError();
   const message = error instanceof Error ? error.message : "The requested page could not be loaded.";
-  return <main className="route-error"><span className="eyebrow">ERRATUM // ROUTE ERROR</span><h1>Something went wrong</h1><p>{message}</p><a className="button button--primary" href="/">Return to overview</a></main>;
+  return <main className="route-error"><span className="eyebrow">ERRATUM // ROUTE ERROR</span><h1>Something went wrong</h1><p>{message}</p><a className="button button--primary" href="/overview">Return to overview</a></main>;
 }
 
 const router = createBrowserRouter([
+  { path: "/", element: <LandingPage /> },
   { path: "/login", element: <AuthForm mode="login" /> },
   { path: "/register", element: <AuthForm mode="register" /> },
   { path: "/onboarding", element: <RequireAuth><OnboardingPage /></RequireAuth> },
@@ -34,7 +36,7 @@ const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     element: <RequireAuth><RequireOrganization><WorkspaceProvider><AppShell /></WorkspaceProvider></RequireOrganization></RequireAuth>,
     children: [
-      { index: true, element: <DashboardPage /> },
+      { path: "overview", element: <DashboardPage /> },
       { path: "incidents", element: <IncidentsPage /> },
       { path: "incidents/:incidentId", element: <IncidentDetailPage /> },
       { path: "logs", element: <LogsPage /> },
