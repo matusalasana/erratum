@@ -5,14 +5,22 @@ const commonOptions = {
   headers: { "Content-Type": "application/json" },
 };
 
+const BASE_URL = import.meta.env.DEV 
+  ? "http://localhost:8787/api/v1"
+  : "/api/v1";
+
+const AUTH_URL =  import.meta.env.DEV
+  ? "http://localhost:8787/api/auth"
+  : "/api/auth";
+
 export const http = axios.create({
   ...commonOptions,
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? "/api/v1",
+  baseURL: BASE_URL,
 });
 
 export const authHttp = axios.create({
   ...commonOptions,
-  baseURL: import.meta.env.VITE_AUTH_BASE_URL ?? "/api/auth",
+  baseURL: AUTH_URL,
 });
 
 http.interceptors.request.use((config) => {

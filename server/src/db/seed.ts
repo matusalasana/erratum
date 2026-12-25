@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { and, eq } from "drizzle-orm";
-import { db, pool } from "./index.js";
+import { db } from "./index.js";
 import {
   incidents,
   memberships,
@@ -175,5 +175,5 @@ void seed()
     process.exitCode = 1;
   })
   .finally(async () => {
-    await pool.end();
+    // await pool.end();
   });

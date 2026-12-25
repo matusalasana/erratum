@@ -1,13 +1,13 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
-import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { ZodError } from "zod";
 import { env, isProduction } from "./config/env.js";
 import { authRouter } from "./features/auth/index.js";
 import { ingestRouter, workspaceRouter } from "./features/workspace/workspace.routes.js";
 import { HttpError } from "./shared/http-error.js";
+import { healthTemplate } from "./templates/health.js"
 
 export const app = express();
 
@@ -35,24 +35,9 @@ app.use((request, _response, next) => {
 });
 
 app.get("/health", (_request, response) => {
-  response.status(200).json({ status: "ok" });
+  response.send(healthTemplate);
 });
 
-const authRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 20,
-  standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: {
-    error: {
-      code: "RATE_LIMITED",
-      message: "Too many authentication attempts. Try again later.",
-    },
-  },
-});
-
-app.use("/api/auth/login", authRateLimit);
-app.use("/api/auth/register", authRateLimit);
 app.use("/api/auth", authRouter);
 app.use("/api/v1/ingest", ingestRouter);
 app.use("/api/v1", workspaceRouter);

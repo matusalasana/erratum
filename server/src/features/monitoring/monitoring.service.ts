@@ -10,6 +10,8 @@ import type {
   LogQuery,
 } from "./monitoring.validation.js";
 
+const getRandomBytes = () => randomBytes(32);
+
 function getIncidentTitle(message: string): string {
   const firstLine = (message.split(/\r?\n/, 1)[0] ?? message).trim();
   return firstLine.length > 160 ? `${firstLine.slice(0, 157)}...` : firstLine;
@@ -112,10 +114,10 @@ export const monitoringService = {
   ) {
     requireAdmin(role);
     const project = await this.getProject(organizationId, projectId);
-    const token = `erm_live_${randomBytes(32).toString("hex")}`;
-    const keyHash = createHash("sha256").update(token).digest("hex");
-    const key = await monitoringRepository.createApiKey(project.id, name, token, keyHash);
-    return { ...key, token };
+    const token = () => `erm_live_${getRandomBytes().toString("hex")}`;
+    const keyHash = createHash("sha256").update(token()).digest("hex");
+    const key = await monitoringRepository.createApiKey(project.id, name, token(), keyHash);
+    return { ...key, token: token() };
   },
 
   async listApiKeys(organizationId: string | undefined, projectId: string) {

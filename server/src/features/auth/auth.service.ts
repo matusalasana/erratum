@@ -10,7 +10,9 @@ import { authRepository } from "./auth.repository.js";
 import type { LoginInput, RegisterInput } from "./auth.validation.js";
 
 const BCRYPT_ROUNDS = 12;
-const DUMMY_PASSWORD_HASH = bcrypt.hashSync(randomBytes(32).toString("hex"), BCRYPT_ROUNDS);
+
+const getRandomBytes = () => randomBytes(32);
+const DUMMY_PASSWORD_HASH = () => bcrypt.hashSync(getRandomBytes().toString("hex"), BCRYPT_ROUNDS);
 
 function publicUser(user: Awaited<ReturnType<typeof authRepository.create>>) {
   return { id: user.id, email: user.email, name: user.name, createdAt: user.createdAt };
@@ -61,7 +63,7 @@ export const authService = {
     const user = await authRepository.findByEmail(input.email);
     const valid = await bcrypt.compare(
       input.password,
-      user?.passwordHash ?? DUMMY_PASSWORD_HASH,
+      user?.passwordHash ?? DUMMY_PASSWORD_HASH(),
     );
     if (!user || !valid) {
       throw new HttpError(401, "Invalid email or password", "INVALID_CREDENTIALS");
